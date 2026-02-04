@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Foodies – Recipe Sharing Website</title>
+
+<style> 
+/* ===== RESET & BODY ===== */
+body{
+    margin:0;
+    font-family: 'Arial', sans-serif;
+    background:#f4f4f4;
+    scroll-behavior:smooth;
+}
+
+/* ===== NAVBAR ===== */
+header{
+    background: linear-gradient(90deg, #ff6f00, #ff9800);
+    color:white;
+    height:50px;          /* direct navbar ki motai set */
+    display:flex;
+    justify-content:space-between;
+    align-items:center;   /* vertical center content */
+    position:sticky;
+    top:0;
+    z-index: 100;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    border-bottom: 2px solid #ffd180;
+
+    width: 95%;
+    margin: 0 auto;
+    padding:0 30px;       /* horizontal padding sirf, vertical padding remove */
+}
+
+header h2{
+    font-size:20px;       /* text height ke hisaab se */
+    letter-spacing:2px;
+    font-weight:700;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+    margin:0 15px;
+    font-weight:600;
+    font-size:14px;       /* links bhi adjust */
+    transition: all 0.3s ease;
+    padding:0;             /* vertical padding remove */
+}
+
+
+nav a:hover, nav a.active{
+    color:#ffd180;
+    border-bottom: 2px solid #ffd180;
+}
+
+.hero-section{
+    background-image: url("inham.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: 50% 50%;
+    height: 700px;
+    width: 100%;
+    display: flex;
+    flex-direction: column;    
+    justify-content: center;   /* 🔥 CHANGE */
+    align-items: center;    
+    text-align: center;
+}
+
+.welcome-text{
+    text-align: center;
+}
+
+/* 🔥 button ko neeche push karega */
+.welcome-text button{
+    margin-top: 180px;   /* adjust as needed */
+}
+
+
+/* Stylish Text + Animation */
+.hero-section h1 {
+    color: white;
+    margin: 20px;
+    font-size: 90px;
+    font-family: 'Georgia', serif; /* Stylish font */
+    letter-spacing: 2px;
+    animation: fadeInUp 5.5s ease forwards;
+    opacity: 0;
+}
+
+.hero-section p {
+    color: white;
+    margin: 5px 0 20px 0;
+    font-size: 1.2em;
+    animation: fadeInUp 1.8s ease forwards;
+    opacity: 5;
+}
+
+
+
+.hero-btn:hover {
+    transform: translateY(-5px);
+    background: linear-gradient(90deg,#ff9800,#ff6f00);
+}
+
+/* Animation Keyframes */
+@keyframes fadeInUp {
+    0% {
+        opacity: 0;
+        transform: translateY(-70px);
+    }
+    100% {
+        opacity: 100;
+        transform: translateY(0px);
+    }
+}
+
+
+
+
+/* button fix */
+.hero-section button{
+    margin-top: 10px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 6px;
+    background: #ff6f00;
+    color: white;
+    cursor: pointer;
+}
+
+
+/* ===== HERO SECTION ===== */
+.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    
+
+    /* Full background image */
+    background-image: url('inham/profile.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Dark overlay */
+.hero::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.4); /* Dark overlay */
+    z-index: 1;
+}
+
+/* Hero content above overlay */
+.hero img,
+.hero h1,
+.hero p,
+.hero button {
+    position: relative;
+    z-index: 2;
+}
+
+.hero img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 3px solid white;
+    margin-bottom: 20px;
+}
+
+.hero h1{
+    font-size: 60px;
+    font-weight:700;
+    text-shadow: 2px 2px 6px rgba(0,0,0,0.7);
+    margin-bottom:20px;
+}
+
+.hero p{
+    font-size:24px;
+    max-width:650px;
+    text-shadow:2px 2px 6px rgba(0,0,0,0.6);
+    margin-bottom:30px;
+}
+
+.hero button{
+    padding:16px 36px;
+    font-size:18px;
+    font-weight:600;
+    background:#ff6f00;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    box-shadow:0 6px 15px rgba(0,0,0,0.25);
+    transition: all 0.3s ease;
+}
+
+.hero button:hover{
+    background:#e65c00;
+    transform: translateY(-5px) scale(1.05);
+}
+
+/* ===== ABOUT SECTION ===== */
+/* Remove the <img> tag effect and use CSS for the front image */
+/* Parent container flex layout */
+.about-img {
+    width: 350px;
+    height: 250px;
+    border-radius: 20px;           /* modern rounded corners */
+    overflow: hidden;
+    position: relative;
+    background: url("pic1.png") no-repeat center center;
+    background-size: cover;
+    transform: translateY(40px);  
+
+    /* Modern look */
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2); /* soft shadow */
+    transition: transform 0.5s ease, box-shadow 0.5s ease; /* smooth animation */
+}
+
+/* Hover effect */
+.about-img:hover {
+    transform: translateY(35px) scale(1.05);  /* thoda zoom + niche shift */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3); /* shadow enhance */
+}
+
+/* Optional overlay */
+.about-img::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.about-text{
+    width:50%;
+    min-width: 280px;
+}
+
+.about-text h2{
+    color:#ff6f00;
+    font-size: 32px;
+}
+
+.about-text p{
+    font-size: 20px;
+}
+
+.about {
+    display: flex;
+    align-items: center;       
+    justify-content: center;   
+    gap: 80px;                 
+    flex-wrap: wrap;           
+}
+
+
+
+/* ===== CATEGORIES ===== */
+section{
+    padding:60px;
+    text-align:center;
+}
+
+.category{
+    display:inline-block;
+    width:200px;
+    padding:25px;
+    margin:15px;
+    color:white;
+    font-size:20px;
+    font-weight:600;
+    border-radius:15px;
+    transition:all 0.3s ease;
+    cursor:pointer;
+    position: relative;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+.category:hover{
+    transform: scale(1.05) translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.category::before{
+    content:"🍽️";
+    display:block;
+    font-size:40px;
+    margin-bottom:10px;
+}
+
+.breakfast{background:#ff9800;}
+.lunch{background:#4caf50;}
+.dinner{background:#3f51b5;}
+.snacks{background:#e91e63;}
+.desserts{background:#9c27b0;}
+
+/* ===== SEARCH BAR ===== */
+#searchBar{
+    width:60%;
+    max-width:500px;
+    padding:12px 15px;
+    font-size:16px;
+    margin:30px auto;
+    display:block;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* ===== RECIPE CARDS ===== */
+.popular-container{
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+    gap: 25px;
+    background:#fff3e0;
+    padding:70px 50px;
+    margin:40px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.2);
+}
+
+.recipe-card{
+    background:white;
+    border-radius:15px;
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    width: 100%;
+    max-width: 250px;   
+    height: 415px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+}
+
+.box-img{
+    width: 100%;
+    height: 320px;
+    overflow: hidden;
+    border-radius: 15px 15px 0 0;
+}
+
+.box-img img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.recipe-info{
+    height: 80px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 5px;
+    background: #fff;
+    text-align: center;
+}
+
+.recipe-info h2{
+    font-size:18px;
+    margin: 4px 0;
+    color:#ff6f00;
+}
+
+.recipe-info .rating{
+    font-size:16px;
+    margin-bottom: 4px;
+}
+
+.recipe-info button{
+    background:#ff6f00;
+    color:white;
+    border:none;
+    padding:8px 16px;   /* button size thoda bada */
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;     /* thoda bada font */
+    font-weight:500;
+    transition: all 0.3s ease;
+}
+
+.recipe-info button:hover{
+    background:#e65c00;
+    transform: scale(1.05);
+}
+
+.recipe-card:hover{
+    transform: translateY(-8px) scale(1.03);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.25);
+}
+
+
+/* ===== MODAL ===== */
+.modal{
+    display:none;
+    position:fixed;
+    z-index: 200;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    overflow:auto;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content{
+    background:white;
+    margin:10% auto;
+    padding:20px;
+    border-radius:12px;
+    width:80%;
+    max-width:600px;
+    position:relative;
+}
+
+.close{
+    position:absolute;
+    top:10px;
+    right:15px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* ===== TESTIMONIALS ===== */
+.testimonial-container{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap:20px;
+    justify-items:center;
+}
+
+.testimonial-card{
+    background:white;
+    width:250px;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    text-align:center;
+    transition:all 0.3s ease;
+}
+
+.testimonial-card:hover{
+    transform: translateY(-5px);
+    box-shadow:0 10px 25px rgba(0,0,0,0.25);
+}
+
+.testimonial-card h3{
+    margin-bottom:8px;
+}
+
+.testimonial-card p{
+    font-size:15px;
+    color:#555;
+}
+
+.testimonial-card div{
+    color:#ff9800;
+    margin-bottom:10px;
+}
+
+/* ===== FOOTER ===== */
+footer{
+    background:#333;
+    color:white;
+    text-align:center;
+    padding:40px 20px;
+}
+
+footer .social{
+    margin-top:15px;
+}
+
+footer .social a{
+    color:white;
+    margin: 0 10px;
+    font-size:20px;
+    text-decoration:none;
+    transition: all 0.3s ease;
+}
+
+footer .social a:hover{
+    color:#ff6f00;
+}
+
+.popular-container{
+    position:relative;
+}
+
+/* main container already relative hai */
+.popular-container{
+    position: relative;
+}
+
+/* controls position: center se thora upar */
+.popular-container{
+    position: relative;
+}
+
+/* last ke neeche, container ke andar */
+.recipe-controls{
+    position: absolute;
+    bottom: 1px;          /* div ke end ke qareeb */
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    z-index: 10;
+}
+
+/* same look as View Recipe button */
+.recipe-controls button{
+    background: #ff9800;
+    color: #fff;
+    border: none;
+    padding: 10px 50px;
+    font-size: 15px;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 5px;
+}
+
+.recipe-controls button:hover{
+    background: #ff6f00;
+}
+
+/* Container for input + icon */
+.search-container {
+    position: relative;
+    width: 100%;
+    max-width: 400px; /* width adjust */
+    margin: 30px auto; /* center */
+}
+
+/* Input styling */
+#searchBar {
+    width: 100%;
+    padding: 12px 45px 12px 15px; /* leave space for icon */
+    font-size: 16px;
+    border-radius: 25px;
+    border: 1.5px solid #ccc;
+    outline: none;
+    transition: 0.3s;
+}
+
+/* Focus effect */
+#searchBar:focus {
+    border-color: #ff9800;
+    box-shadow: 0 0 10px rgba(255, 152, 0, 0.3);
+}
+
+/* Search icon */
+.search-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #888;
+    font-size: 18px;
+    pointer-events: none; /* icon non-clickable */
+}
+
+/* Optional: placeholder color */
+#searchBar::placeholder {
+    color: #aaa;
+    font-weight: 500;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px){
+    .about{
+        flex-direction: column;
+        text-align: center;
+    }
+    .about-text{
+        width: 90%;
+    }
+    .category{
+        width:150px;
+        padding:20px;
+    }
+    .recipe-card{
+        width:90%;
+        margin:15px auto;
+    }
+    .hero h1{
+        font-size:36px;
+    }
+    .hero p{
+        font-size:18px;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <h2>Foodies</h2>
+    <nav>
+        <a href="#home" class="active">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#recipes">Recipes</a>
+        <a href="#testimonials">Testimonials</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<!-- Hero Section -->
+<div class="hero" id="home">
+    <div class="hero-section">
+        <div class="welcome-text">
+            <h1>Welcome to Foodies</h1>
+            <p>Your ultimate recipe hub with easy & healthy meals</p>
+            <button onclick="goToRecipes()">Explore Recipes</button>
+        </div>
+    </div>
+</div>
+
+
+<!-- About Section -->
+<div class="about">
+    <div class="about-img"></div> <!-- front image via CSS now -->
+    <div class="about-text">
+        <h2>About Foodies</h2>
+        <p>
+           Foodies is a recipe sharing website where food enthusiasts can explore, share, 
+         and discover a wide variety of delicious, healthy, and easy-to-make recipes.
+        Whether you’re looking for traditional dishes, quick meals, or creative culinary
+         ideas, Foodies brings together a community of home cooks and food lovers to inspire 
+         and celebrate the joy of cooking</p>
+    </div>
+</div>
+
+<!-- Categories -->
+<section id="categories">
+    <h2>Recipe Categories</h2>
+    <div class="category breakfast">Breakfast</div>
+    <div class="category lunch">Lunch</div>
+    <div class="category dinner">Dinner</div>
+    <div class="category snacks">Snacks</div>
+    <div class="category desserts">Desserts</div>
+</section>
+
+<!-- Search Bar -->
+<div class="search-container">
+    <input type="text" id="searchBar" placeholder="Search for recipes...">
+    <span class="search-icon">&#128269;</span> <!-- magnifying glass -->
+</div>
+
+<!-- Popular Recipes -->
+<div class="popular-container">
+    <!-- Card 1 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (1).jpeg"> </div>
+        <div class="recipe-info">
+            <h2>Spicy Chicken</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Spicy Chicken')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (2).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Fried Chicken</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Fried Chicken')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (3).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Chicken Biryani</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Chicken Biryani')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (4).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Pizza</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Pizza')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 5 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (5).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Chicken Tikka</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Chicken Tikka')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 6 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="malai.jpg"></div>
+        <div class="recipe-info">
+            <h2>Chicken Malai Boti</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Chicken Malai Boti')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 7 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="achar.jpg"></div>
+        <div class="recipe-info">
+            <h2>Achar Gosht</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Achar Gosht')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 8 -->
+       <div class="recipe-card">
+        <div class="box-img"><img src="kabab.jpg" alt="Fried Fish"></div>
+        <div class="recipe-info">
+            <h2>Beef Kabab</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Beef Kabab')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 9 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (9).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Salad</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Salad')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 10 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (10).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Chicken Wings</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Chicken Wings')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 11 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (11).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Toast</h2>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <button onclick="openModal('Toast')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 12 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="haleem.jpg"></div>
+        <div class="recipe-info">
+            <h2>Haleem</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Haleem')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 13 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="nihari.jpg"></div>
+        <div class="recipe-info">
+            <h2>Nihari</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Nihari')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 14 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="karahi.jpg"></div>
+        <div class="recipe-info">
+            <h2>Chicken Karahi</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Chicken Karahi')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 15 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (15).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Burger</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Burger')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 16 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="box1 (16).jpeg"></div>
+        <div class="recipe-info">
+            <h2>Fresh Juice</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Fresh Juice')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 17 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="finger chips.jpg"></div>
+        <div class="recipe-info">
+            <h2>Finger Chips</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Finger Chips')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 18 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="ice cream.jpeg"></div>
+        <div class="recipe-info">
+            <h2>Ice Cream</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Ice Cream')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 19 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="tea.jpg"></div>
+        <div class="recipe-info">
+            <h2>Tea</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('tea')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 20 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="paratha.jpg"></div>
+        <div class="recipe-info">
+            <h2>Plain Flatbread</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Plain flatbread')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- Card 21 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="sandwich.jpg"></div>
+        <div class="recipe-info">
+            <h2>Sandwich</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Sandwich')">View Recipe</button>
+        </div>
+    </div>
+
+
+  <!-- Card 22 -->
+    <div class="recipe-card">
+        <div class="box-img"><img src="halwa.jpg"></div>
+        <div class="recipe-info">
+            <h2>Halwa Poori</h2>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <button onclick="openModal('Halwa Poori')">View Recipe</button>
+        </div>
+    </div>
+
+    <!-- SHOW / BACK BUTTONS (SAME DIV KE ANDAR) -->
+    <div class="recipe-controls">
+        <span id="recipeCount"></span><br>
+        <button id="showMoreBtn">Show All</button>
+        <button id="showLessBtn" style="display:none;">Back</button>
+    </div>
+
+</div> <!-- popular-container close -->
+ 
+<script>
+const cards = document.querySelectorAll(".recipe-card");
+const showMoreBtn = document.getElementById("showMoreBtn");
+const showLessBtn = document.getElementById("showLessBtn");
+const recipeCount = document.getElementById("recipeCount");
+
+const limit = 8;
+
+// total count
+recipeCount.innerText = cards.length + " Recipes";
+
+function showLimited(){
+    cards.forEach((card, index)=>{
+        card.style.display = index < limit ? "block" : "none";
+    });
+    showMoreBtn.style.display = "inline-block";
+    showLessBtn.style.display = "none";
+}
+
+function showAll(){
+    cards.forEach(card => card.style.display = "block");
+    showMoreBtn.style.display = "none";
+    showLessBtn.style.display = "inline-block";
+}
+
+// page load
+showLimited();
+
+showMoreBtn.addEventListener("click", showAll);
+showLessBtn.addEventListener("click", showLimited);
+</script>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const searchBar = document.getElementById("searchBar");
+    const cards = document.querySelectorAll(".recipe-card");
+
+    searchBar.addEventListener("input", () => {
+        const query = searchBar.value.toLowerCase();
+
+        cards.forEach(card => {
+            const title = card.querySelector("h2").innerText.toLowerCase();
+            if(title.includes(query)){
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+});
+</script>
+
+
+<!-- Food Review Section - 4 cards per row, no email displayed -->
+ 
+<section id="food-reviews" style="padding:40px 20px; background:#f9f9f9; max-width:1000px; margin:0 auto;">
+
+    <h2 style="color:#ff6f00; text-align:center; margin-bottom:30px;">Submit Your Review</h2>
+
+    <!-- Review Form -->
+    <div style="display:flex; flex-direction:column; gap:10px; max-width:600px; margin:0 auto;">
+
+        <div style="background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <label style="font-weight:bold;">Name</label>
+            <input type="text" id="reviewerName" placeholder="Your Name" 
+                   style="padding:8px 10px; width:100%; border-radius:6px; border:1px solid #ddd; outline:none;">
+        </div>
+
+        <div style="background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <label style="font-weight:bold;">Email (hidden, not stored)</label>
+            <input type="email" id="reviewerEmail" placeholder="Your Email" 
+                   style="padding:8px 10px; width:100%; border-radius:6px; border:1px solid #ddd; outline:none;">
+        </div>
+
+        <div style="background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <label style="font-weight:bold;">Food</label>
+            <input type="text" id="foodName" placeholder="Food Name" 
+                   style="padding:8px 10px; width:100%; border-radius:6px; border:1px solid #ddd; outline:none;">
+        </div>
+
+        <div style="background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <label style="font-weight:bold;">Rating</label>
+            <select id="foodRating" style="padding:8px 10px; width:100%; border-radius:6px; border:1px solid #ddd;">
+                <option value="">Select Stars</option>
+                <option value="1">1 ⭐</option>
+                <option value="2">2 ⭐⭐</option>
+                <option value="3">3 ⭐⭐⭐</option>
+                <option value="4">4 ⭐⭐⭐⭐</option>
+                <option value="5">5 ⭐⭐⭐⭐⭐</option>
+            </select>
+        </div>
+
+        <div style="background:#fff; padding:10px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05);">
+            <label style="font-weight:bold;">Review</label>
+            <textarea id="reviewMessage" placeholder="Your Review" 
+                      style="padding:8px 10px; width:100%; height:80px; border-radius:6px; border:1px solid #ddd; outline:none;"></textarea>
+        </div>
+
+        <button onclick="submitFoodReview()" 
+                style="padding:12px; background:#ff6f00; color:white; border:none; border-radius:50px; font-weight:bold; cursor:pointer; margin-top:5px;">
+            Submit Review
+        </button>
+    </div>
+
+    <!-- Reviews Display -->
+    <div id="allFoodReviews" style="margin-top:30px; display:flex; flex-wrap:wrap; gap:15px;">
+        <!-- Each review card will appear here -->
+    </div>
+
+</section>
+
+<script>
+function submitFoodReview() {
+    const name = document.getElementById("reviewerName").value.trim();
+    const email = document.getElementById("reviewerEmail").value.trim(); // hidden
+    let food = document.getElementById("foodName").value.trim();
+    const rating = document.getElementById("foodRating").value;
+    const message = document.getElementById("reviewMessage").value.trim();
+
+    if(!name || !email || !food || !rating || !message){
+        alert("Please fill all fields and select a rating.");
+        return;
+    }
+
+    // Capitalize first letter of each word in food name
+    food = food.split(' ').map(word => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()).join(' ');
+
+    // Create a new review card
+    const reviewList = document.getElementById("allFoodReviews");
+    const card = document.createElement("div");
+    card.style = "background:#fff; padding:12px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.05); width:calc(25% - 10px); box-sizing:border-box;";
+
+    card.innerHTML = `
+        <h4 style="color:#ff6f00; margin-bottom:8px; font-size:16px;">${food}</h4>
+        <p style="margin:3px 0;"><strong>Name:</strong> ${name}</p>
+        <p style="margin:3px 0;"><strong>Review:</strong> ${message}</p>
+        <p style="margin:3px 0; color:#ffcc00;"><strong>Rating:</strong> ${'⭐'.repeat(rating)}</p>
+    `;
+
+    reviewList.appendChild(card);
+
+    // Clear inputs
+    document.getElementById("reviewerName").value = "";
+    document.getElementById("reviewerEmail").value = "";
+    document.getElementById("foodName").value = "";
+    document.getElementById("foodRating").value = "";
+    document.getElementById("reviewMessage").value = "";
+
+    alert("Thank you! Your review has been submitted.");
+}
+</script> 
+
+
+<!-- Modal -->
+<div id="recipeModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <h2 id="modalTitle">Recipe Name</h2>
+    <img id="modalImg" src="" alt="" style="width:100%; max-height:300px; object-fit:cover; border-radius:10px; margin-bottom:15px;">
+    <p id="modalDesc"></p>
+    <h3>Ingredients:</h3>
+    <ul id="modalIngredients"></ul>
+    <h3>Steps:</h3>
+    <ol id="modalSteps"></ol>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+    <p>© 2026 Foodies | Recipe Sharing Website</p>
+    <div class="social">
+        <a href="#">🌐</a>
+        <a href="#">🐦</a>
+        <a href="#">📸</a>
+        <a href="#">👍</a>
+    </div>
+</footer>
+
+<script>
+// Smooth scroll
+function goToRecipes(){
+    document.getElementById("recipes").scrollIntoView({behavior:"smooth"});
+}
+
+const recipeData = {
+    "Pizza": {
+        img: "pizza.jpg",
+        desc: "Cheesy and delicious pizza with toppings.",
+        ingredients: ["1 pizza base","1/2 cup tomato sauce","1 cup mozzarella cheese",
+            "Toppings: bell peppers, olives, mushrooms","1 tsp oregano","Salt to taste"],
+        steps: ["Preheat oven to 220°C (430°F).","Spread tomato sauce on the base.","Add cheese and toppings.",
+            "Sprinkle oregano and salt.","Bake for 12-15 minutes until crust is golden.","Slice and serve hot."]
+    },
+    "Spicy Chicken": {
+        img: "spicy_chicken.jpg",
+        desc: "Hot and spicy chicken with rich flavor, perfect for lunch or dinner.",
+        ingredients: [
+            "500g chicken pieces","2 tbsp red chili powder","1 tsp turmeric powder","1 tsp cumin powder",
+            "1 tsp garam masala","2 tbsp yogurt","2 tbsp oil","Salt to taste","Fresh coriander for garnish"
+        ],
+        steps: [
+            "Mix chicken with yogurt, red chili, turmeric, cumin, garam masala, and salt. Marinate for 30 minutes.",
+            "Heat oil in a pan and fry the chicken until golden brown.",
+            "Cover and cook on low heat for 15-20 minutes until chicken is tender.",
+            "Garnish with fresh coriander and serve hot."
+        ]
+    },
+    "Fried Chicken": {
+        img: "fried_chicken.jpg",
+        desc: "Crispy and golden fried chicken, perfect for a snack or meal.",
+        ingredients: ["500g chicken pieces","1 cup flour","1 tsp red chili powder","1 tsp salt","1 tsp black pepper","Oil for frying"],
+        steps: ["Mix flour, chili, salt, and pepper.","Coat chicken pieces in the flour mixture.","Heat oil and deep fry chicken until golden and crispy.","Serve hot."]
+    },
+    "Chicken Biryani": {
+        img: "special_chicken_biryani.jpg",
+        desc: "Aromatic chicken biryani with spices and saffron-infused rice.",
+        ingredients: ["500g chicken","2 cups basmati rice","1 cup yogurt","Onion, tomato, garlic, ginger","Biryani spices, salt, saffron"],
+        steps: ["Marinate chicken with yogurt and spices.","Cook rice partially.","Layer chicken and rice, cook on low heat.","Serve hot with raita."]
+    },
+    
+    "Chicken Tikka": {
+    img: "chicken_tikka.jpg",
+    desc: "Smoky and spicy chicken tikka marinated in yogurt and spices, grilled to perfection.",
+    ingredients: [
+        "500g chicken (boneless or pieces)",
+        "Yogurt",
+        "Ginger garlic paste",
+        "Red chilli powder",
+        "Tikka masala",
+        "Lemon juice",
+        "Salt",
+        "Cooking oil"
+    ],
+    steps: [
+        "Mix yogurt, spices, lemon juice and ginger garlic paste.",
+        "Add chicken and marinate for 2–4 hours.",
+        "Heat grill or pan and apply oil.",
+        "Cook chicken on medium flame until tender.",
+        "Turn sides to get even color.",
+        "Cook until slightly charred.",
+        "Serve hot with chutney and salad."
+    ]
+    },
+
+
+    "Chicken Malai Boti": {
+        img: "chicken_malai_boti.jpg",
+        desc: "Tender chicken pieces marinated in creamy malai sauce.",
+        ingredients: ["500g chicken cubes","1/2 cup cream","1/2 cup yogurt","Garlic, ginger, salt, pepper","Oil for grilling"],
+        steps: ["Marinate chicken with cream, yogurt, and spices.","Grill until golden and tender.","Serve hot."]
+    },
+
+    "Achar Gosht": {
+    img: "achar_gosht.jpg",
+    desc: "Spicy Pakistani achar gosht cooked with pickling spices, tender meat and rich gravy.",
+    ingredients: [
+        "500g beef or mutton",
+        "2 onions (sliced)",
+        "Ginger garlic paste",
+        "Achar gosht masala",
+        "Yogurt",
+        "Green chillies",
+        "Fenugreek seeds (methi)",
+        "Mustard seeds",
+        "Fennel seeds",
+        "Salt, red chilli powder",
+        "Cooking oil"
+    ],
+    steps: [
+        "Heat oil and fry onions until golden brown.",
+        "Add ginger garlic paste and meat, cook well.",
+        "Add achar gosht masala, salt and chilli powder.",
+        "Add yogurt and mix properly.",
+        "Add achar spices and green chillies.",
+        "Cover and cook on low flame until meat is tender.",
+        "Bhuna until oil separates.",
+        "Serve hot with naan or roti."
+    ]
+     },
+
+    
+
+    "Beef Kabab": {
+        img: "beef_kabab.jpg",
+        desc: "Juicy beef kababs flavored with aromatic spices.",
+        ingredients: ["500g beef mince","Onion, garlic, ginger, green chili","Garam masala, salt, pepper","Oil for frying"],
+        steps: ["Mix beef with spices and form kababs.","Pan-fry or grill until cooked.","Serve hot with chutney."]
+    },
+    "Salad": {
+        img: "Salad.jpg",
+        desc: "Fresh and healthy salad with vegetables and dressing.",
+        ingredients: ["Lettuce, cucumber, tomato, carrot","Salt, pepper, olive oil, lemon juice"],
+        steps: ["Chop all vegetables.","Mix with dressing.","Serve fresh."]
+    },
+    "Chicken Wings": {
+        img: "chicken_wings.jpg",
+        desc: "Spicy chicken wings, crispy on the outside, juicy inside.",
+        ingredients: ["500g chicken wings","Hot sauce, salt, pepper, garlic powder","Oil for frying"],
+        steps: ["Marinate wings in spices and hot sauce.","Bake or fry until crispy.","Serve with sauce."]
+    },
+
+    "Toast": {
+    img: "toast.jpg",
+    desc: "Simple and crispy toast made from bread, perfect for breakfast or a quick snack.",
+    ingredients: [
+        "Bread slices",
+        "Butter or oil",
+        "Salt (optional)",
+        "Sugar or jam (optional)"
+    ],
+    steps: [
+        "Heat a pan or toaster.",
+        "Apply butter on bread slices.",
+        "Place bread on pan or toaster.",
+        "Toast until golden and crispy.",
+        "Flip if using pan and toast both sides.",
+        "Serve hot with tea, jam or eggs."
+    ]
+    },
+
+    "Haleem": {
+    img: "haleem-.jpg",
+    desc: "Traditional Pakistani haleem made with wheat, lentils and meat, slow-cooked to a thick and rich texture.",
+    ingredients: [
+        "500g beef or chicken",
+        "Wheat (broken)",
+        "Barley",
+        "Chana daal",
+        "Masoor daal",
+        "Moong daal",
+        "Onions",
+        "Ginger garlic paste",
+        "Haleem masala",
+        "Salt, red chilli powder",
+        "Cooking oil"
+    ],
+    steps: [
+        "Soak wheat, barley and lentils for 6–8 hours.",
+        "Boil soaked grains and lentils until very soft.",
+        "Blend grains into a smooth paste.",
+        "Fry onions in oil until golden brown.",
+        "Add ginger garlic paste, spices and meat, cook well.",
+        "Add grain paste and mix with cooked meat.",
+        "Cook on low flame and stir continuously.",
+        "Cook until thick, smooth and sticky.",
+        "Serve hot with lemon, fried onions and green chillies."
+    ]
+    },
+
+      "Nihari": {
+    img: "nihari-.jpg",
+    desc: "Traditional Pakistani nihari slow-cooked with tender beef and rich, aromatic spices.",
+    ingredients: [
+        "1 kg beef (nihari cut)",
+        "2 onions (sliced)",
+        "Ginger garlic paste",
+        "Nihari masala",
+        "Wheat flour",
+        "Salt",
+        "Red chilli powder",
+        "Cooking oil"
+    ],
+    steps: [
+        "Heat oil and fry onions until golden brown.",
+        "Add ginger garlic paste and beef, cook well.",
+        "Add nihari masala, salt and chilli powder.",
+        "Add water and cook on low flame for 3–4 hours.",
+        "Mix wheat flour with water and add slowly.",
+        "Cook until gravy becomes thick.",
+        "Bhuna until oil comes on top.",
+        "Serve hot with naan or kulcha."
+    ]
+    },
+
+
+    "Chicken Karahi": {
+    img: "chicken_karahi.jpg",
+    desc: "Classic Pakistani chicken karahi cooked with fresh tomatoes, green chillies and aromatic spices.",
+    ingredients: [
+        "500g chicken",
+        "3 tomatoes (chopped)",
+        "2 onions (optional)",
+        "Ginger garlic paste",
+        "Green chillies",
+        "Red chilli powder",
+        "Coriander powder",
+        "Garam masala",
+        "Salt",
+        "Cooking oil"
+    ],
+    steps: [
+        "Heat oil in a karahi and add chicken.",
+        "Cook chicken until it changes color.",
+        "Add ginger garlic paste and cook well.",
+        "Add tomatoes, green chillies and spices.",
+        "Cook on medium flame until tomatoes soften.",
+        "Bhuna until oil separates.",
+        "Sprinkle garam masala.",
+        "Serve hot with naan or roti."
+    ]
+    },
+
+    "Burger": {
+    img: "burger.jpg",
+    desc: "Juicy and tasty chicken burger with fresh vegetables and sauce.",
+    ingredients: [
+        "2 burger buns",
+        "1 chicken patty",
+        "1 slice cheese",
+        "1 tbsp mayonnaise",
+        "1 tbsp ketchup",
+        "Lettuce leaves",
+        "2 tomato slices",
+        "1 onion (sliced)",
+        "1 tbsp oil or butter"
+    ],
+    steps: [
+        "Heat oil or butter in a pan.",
+        "Fry the chicken patty until golden and cooked.",
+        "Lightly toast the burger buns.",
+        "Spread mayonnaise and ketchup on buns.",
+        "Place lettuce, patty, cheese, tomato, and onion.",
+        "Cover with top bun and serve hot."
+    ]
+    },
+
+   
+    "Fresh Juice": {
+        img: "fresh_juice.jpg",
+        desc: "Refreshing fruit juice to cool you down.",
+        ingredients: ["Fruits of choice (orange, mango, apple)","Sugar or honey as needed","Ice cubes"],
+        steps: ["Blend fruits with sugar/honey.","Add ice and serve chilled."]
+    },
+    "Finger Chips": {
+        img: "finger_chips.jpg",
+        desc: "Crispy golden potato finger chips.",
+        ingredients: ["Potatoes, peeled and sliced","Oil for frying, salt"],
+        steps: ["Heat oil and fry potato slices until golden.","Drain excess oil and sprinkle salt.","Serve hot."]
+    },
+
+    "Halwa Poori": {
+    img: "halwa_poori.jpg",
+    desc: "Traditional Pakistani halwa poori served with soft poori and sweet suji halwa.",
+    ingredients: [
+        "2 cups wheat flour",
+        "1 cup suji",
+        "1 cup sugar",
+        "1/2 cup ghee",
+        "Salt to taste",
+        "Water as needed",
+        "Oil for frying"
+    ],
+    steps: [
+        "Prepare dough with flour, salt, and water.",
+        "Make small balls and roll into poori.",
+        "Deep fry poori until puffed and golden.",
+        "Heat ghee and roast suji until golden.",
+        "Add water and sugar, stir continuously.",
+        "Cook halwa until thick and shiny.",
+        "Serve halwa with hot poori."
+    ]
+    },
+
+     "Plain flatbread": {
+
+    desc: "Soft and crispy paratha made with wheat flour and cooked on a hot tawa.",
+    ingredients: [
+        "2 cups wheat flour",
+        "Salt to taste",
+        "Water as needed",
+        "Oil or butter"
+    ],
+    steps: [
+        "Mix flour, salt, and water.",
+        "Knead into soft dough.",
+        "Make balls and roll flat.",
+        "Cook on hot tawa with oil.",
+        "Flip until golden and crispy."
+    ]
+    },
+
+      "Sandwich": {
+    
+    desc: "Simple and tasty sandwich filled with vegetables, egg, or chicken.",
+    ingredients: [
+        "2 bread slices",
+        "Butter or mayonnaise",
+        "Boiled egg or chicken",
+        "Cucumber, tomato",
+        "Salt and black pepper"
+    ],
+    steps: [
+        "Spread butter or mayonnaise on bread.",
+        "Add egg or chicken filling.",
+        "Place cucumber and tomato slices.",
+        "Sprinkle salt and black pepper.",
+        "Cover with second bread slice.",
+        "Cut and serve fresh."
+    ]
+    },
+
+
+       "tea": {
+
+    desc: "Hot and refreshing Pakistani tea made with milk and tea leaves.",
+    ingredients: [
+        "1 cup water",
+        "1/2 cup milk",
+        "1 tsp tea leaves",
+        "Sugar to taste"
+    ],
+    steps: [
+        "Boil water in a pan.",
+        "Add tea leaves and sugar.",
+        "Add milk and boil again.",
+        "Cook until strong aroma comes.",
+        "Strain and serve hot."
+    ]
+    },
+
+
+
+      "Ice Cream": {
+        desc: "Cold and creamy ice cream, perfect dessert for all ages.",
+        ingredients: ["Ice cream mix or ready-made ice cream","Flavors or toppings as desired"],
+        steps: ["Serve ice cream in bowls or cones.","Add toppings if desired.","Enjoy immediately."]
+    }
+    
+};
+function openModal(recipeName){
+    const modal = document.getElementById("recipeModal");
+    document.getElementById("modalTitle").innerText = recipeName;
+    document.getElementById("modalImg").src = recipeData[recipeName].img;
+    document.getElementById("modalDesc").innerText = recipeData[recipeName].desc;
+
+    const ingredientsList = document.getElementById("modalIngredients");
+    ingredientsList.innerHTML = "";
+    recipeData[recipeName].ingredients.forEach(item => {
+        const li = document.createElement("li");
+        li.innerText = item;
+        ingredientsList.appendChild(li);
+    });
+
+    const stepsList = document.getElementById("modalSteps");
+    stepsList.innerHTML = "";
+    recipeData[recipeName].steps.forEach(step => {
+        const li = document.createElement("li");
+        li.innerText = step;
+        stepsList.appendChild(li);
+    });
+
+    modal.style.display = "block";
+}
+
+function closeModal(){
+    document.getElementById("recipeModal").style.display = "none";
+}
+
+window.onclick = function(event){
+    const modal = document.getElementById("recipeModal");
+    if(event.target === modal){
+        modal.style.display = "none";
+    }
+}
+
+
+
+// Search Functionality
+const searchInput = document.getElementById('searchBar');
+const recipeCards = document.querySelectorAll('.recipe-card');
+
+searchInput.addEventListener('input', () => {
+    const query = searchInput.value.toLowerCase();
+    recipeCards.forEach(card => {
+        const title = card.querySelector('h3').innerText.toLowerCase();
+        card.style.display = title.includes(query) ? "flex" : "none";
+    });
+});
+
+// Newsletter & Contact
+function subscribeNewsletter(){
+    const email = document.getElementById("newsletterEmail").value;
+    if(email){
+        alert("Thank you for subscribing with " + email + "!");
+        document.getElementById("newsletterEmail").value = "";
+    } else {
+        alert("Please enter a valid email.");
+    }
+}
+
+function sendMessage(){
+    const name = document.getElementById("contactName").value;
+    const email = document.getElementById("contactEmail").value;
+    const message = document.getElementById("contactMessage").value;
+
+    if(name && email && message){
+        alert("Thank you, " + name + "! Your message has been sent.");
+        document.getElementById("contactName").value = "";
+        document.getElementById("contactEmail").value = "";
+        document.getElementById("contactMessage").value = "";
+    } else {
+        alert("Please fill in all fields.");
+    }
+}
+
+// Close modal on click outside
+window.onclick = function(event){
+    const modal = document.getElementById("recipeModal");
+    if(event.target == modal){
+        modal.style.display = "none";
+    }
+};
+</script>
+
+</body>
+</html>
